@@ -1,0 +1,832 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Big Bite Club</title>
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link rel="icon" type="image/x-icon" href="assets/images/logo512.png" />
+
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              barlow: ["Barlow", "sans-serif"],
+            },
+            colors: {
+              primary: "#347dc8",
+              dark: "#1f2937",
+            },
+          },
+        },
+      };
+    </script>
+
+    <style>
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        background: #ffffff;
+      }
+
+      ::-webkit-scrollbar {
+        height: 4px;
+        width: 4px;
+      }
+
+      ::-webkit-scrollbar-thumb {
+        background: #347dc8;
+        border-radius: 999px;
+      }
+    </style>
+  </head>
+
+  <body class="font-barlow text-gray-800">
+    <!-- ================= HEADER ================= -->
+    <header class="flex items-center justify-between px-6 mt-[5vh]">
+      <figure>
+        <img
+          src="./assets/images/logo512.png"
+          alt="Logo Big Bite Club"
+          class="w-[30vw] max-w-[160px]"
+        />
+      </figure>
+
+      <button id="menuBtn" class="md:hidden text-3xl">☰</button>
+
+      <nav class="hidden md:block">
+        <ul class="flex gap-8 text-lg">
+          <li>
+            <a
+              href="#cardapio"
+              class="hover:text-primary transition font-semibold"
+            >
+              Cardápio
+            </a>
+          </li>
+
+          <li>
+            <a
+              href="#contato"
+              class="hover:text-primary transition font-semibold"
+            >
+              Contato
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </header>
+
+    <!-- ================= MENU MOBILE ================= -->
+    <div
+      id="mobileMenu"
+      class="fixed top-0 right-[-100%] w-[70%] h-full bg-white shadow-lg transition-all duration-300 p-8 md:hidden z-50"
+    >
+      <button id="closeBtn" class="text-2xl mb-6">✕</button>
+
+      <ul class="flex flex-col gap-6 text-lg">
+        <li><a href="#cardapio">Cardápio</a></li>
+        <li><a href="#contato">Contato</a></li>
+      </ul>
+    </div>
+
+    <!-- ================= BANNER ================= -->
+    <section class="text-center p-8">
+      <div class="md:flex md:items-center md:justify-center md:gap-10">
+        <article class="md:w-[45%]">
+          <h1 class="text-2xl md:text-4xl font-semibold">
+            O Rei dos Fast Foods
+          </h1>
+
+          <a
+            href="#cardapio"
+            class="inline-block mt-4 px-8 py-4 border border-gray-800 rounded-[3rem] text-lg min-h-[48px] hover:bg-primary hover:text-white transition"
+          >
+            Veja o Cardápio
+          </a>
+        </article>
+
+        <figure class="md:w-[45%] mt-6 md:mt-0">
+          <img
+            src="./assets/images/banner.png"
+            alt="Banner"
+            class="w-[90%] mx-auto"
+          />
+        </figure>
+      </div>
+    </section>
+
+    <!-- ================= CARDÁPIO ================= -->
+    <section id="cardapio" class="max-w-[95vw] mx-auto mt-[4vh] px-4">
+      <h2 class="text-3xl font-bold text-center mb-8">Cardápio</h2>
+
+      <!-- Categorias -->
+      <nav
+        id="nav-categorias"
+        class="overflow-x-auto whitespace-nowrap flex gap-3 pb-3"
+      >
+        <div class="animate-pulse flex gap-2">
+          <div class="h-10 w-24 bg-gray-200 rounded-full"></div>
+          <div class="h-10 w-24 bg-gray-200 rounded-full"></div>
+          <div class="h-10 w-24 bg-gray-200 rounded-full"></div>
+        </div>
+      </nav>
+
+      <!-- Produtos -->
+      <div id="produtos-container" class="mt-6">
+        <div
+          id="categorias-titulo"
+          class="text-[28px] font-extrabold text-dark mb-6"
+        >
+          Produtos
+        </div>
+
+        <div
+          id="lista-produtos"
+          class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"
+        ></div>
+      </div>
+    </section>
+
+    <!-- ================= FOOTER ================= -->
+    <footer
+      id="contato"
+      class="mt-24 text-center py-12 px-4 text-white bg-[#333333]"
+    >
+      <h3 class="text-lg font-bold mb-2">Big Bite Club</h3>
+
+      <p class="mb-2">📍 Rua Culinária, 360</p>
+      <p class="mb-2">📞 (15) 3321-4321</p>
+      <p class="mb-2">🕒 Aberto das 16h às 23h</p>
+    </footer>
+
+    <!-- Whats -->
+    <a
+      href="https://wa.me/5513991502769"
+      target="_blank"
+      class="fixed right-5 bottom-5 z-40"
+    >
+      <img
+        src="./assets/images/whatsapp.png"
+        alt="WhatsApp"
+        class="h-[3.25rem]"
+      />
+    </a>
+
+    <!-- ================= MODAL PRODUTO ================= -->
+    <div
+      id="detalhes-modal"
+      class="fixed inset-0 bg-black/70 z-[80] flex justify-center items-center opacity-0 pointer-events-none transition-all duration-300 px-4"
+    >
+      <div
+        id="detalhes-modal-content"
+        class="bg-white w-full max-w-[430px] rounded-[32px] overflow-hidden relative transform scale-95 transition-all duration-300"
+      >
+        <!-- botão fechar -->
+        <button
+          onclick="fecharModalDetalhes()"
+          class="absolute top-4 right-4 z-50 bg-white shadow-lg w-11 h-11 rounded-full text-2xl font-bold flex items-center justify-center hover:scale-105 transition"
+        >
+          ×
+        </button>
+
+        <!-- imagem -->
+        <div
+          class="w-full bg-gradient-to-b from-[#f3f7ff] to-white flex justify-center items-center pt-12 px-6"
+        >
+          <img
+            id="detalhes-img"
+            src=""
+            alt=""
+            class="w-full h-[260px] object-contain drop-shadow-xl"
+          />
+        </div>
+
+        <!-- infos -->
+        <div class="p-6">
+          <div class="flex items-start justify-between gap-4">
+            <div>
+              <h2
+                id="detalhes-nome"
+                class="text-3xl font-extrabold leading-tight"
+              >
+                Produto
+              </h2>
+
+              <div class="flex gap-2 mt-3 flex-wrap">
+                <span
+                  class="bg-orange-100 text-orange-700 text-xs px-3 py-1 rounded-full font-bold"
+                >
+                  🍔 Artesanal
+                </span>
+
+                <span
+                  class="bg-green-100 text-green-700 text-xs px-3 py-1 rounded-full font-bold"
+                >
+                  🚚 Entrega rápida
+                </span>
+              </div>
+            </div>
+
+            <div
+              id="detalhes-preco"
+              class="text-primary text-2xl font-extrabold whitespace-nowrap"
+            >
+              R$ 0,00
+            </div>
+          </div>
+
+          <div class="mt-6 bg-gray-50 p-4 rounded-2xl">
+            <h4 class="font-bold mb-2 text-dark">Descrição</h4>
+
+            <p
+              id="detalhes-desc"
+              class="text-gray-600 leading-relaxed text-sm"
+            >
+              Descrição do produto
+            </p>
+          </div>
+
+          <div class="grid grid-cols-3 gap-3 mt-5">
+            <div class="bg-gray-100 rounded-2xl p-3 text-center">
+              <p class="text-xs text-gray-500">Tempo</p>
+              <p class="font-bold">20min</p>
+            </div>
+
+            <div class="bg-gray-100 rounded-2xl p-3 text-center">
+              <p class="text-xs text-gray-500">Avaliação</p>
+              <p class="font-bold">⭐ 4.9</p>
+            </div>
+
+            <div class="bg-gray-100 rounded-2xl p-3 text-center">
+              <p class="text-xs text-gray-500">Entrega</p>
+              <p class="font-bold">Grátis</p>
+            </div>
+          </div>
+
+          <button
+            id="detalhes-btn-add"
+            class="w-full mt-6 bg-primary text-white py-4 rounded-2xl text-lg font-bold shadow-lg hover:scale-[1.02] active:scale-95 transition-all"
+          >
+            + Adicionar ao Pedido
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= FOOTER CARRINHO ================= -->
+    <div
+      id="carrinho-footer"
+      class="fixed bottom-0 left-0 w-full bg-primary text-white p-4 z-50 shadow-lg transform translate-y-full transition-all duration-300 flex justify-between items-center cursor-pointer"
+      onclick="abrirModalCarrinho()"
+    >
+      <div>
+        <p class="text-sm">Resumo do Pedido</p>
+
+        <p class="text-2xl font-extrabold">
+          <span id="carrinho-total">R$ 0,00</span>
+        </p>
+      </div>
+
+      <button
+        class="bg-white text-primary px-5 py-3 rounded-xl font-bold shadow-lg"
+      >
+        Ver Carrinho
+      </button>
+    </div>
+
+    <!-- ================= MODAL CARRINHO ================= -->
+    <div
+      id="carrinho-modal"
+      class="fixed inset-0 bg-black/60 z-[70] flex justify-center items-end sm:items-center opacity-0 pointer-events-none transition-all duration-300"
+    >
+      <div
+        id="carrinho-modal-content"
+        class="bg-white w-full sm:w-[520px] h-[85vh] sm:h-auto rounded-t-3xl sm:rounded-3xl flex flex-col transform translate-y-full sm:scale-95 transition-all duration-300"
+      >
+        <div class="p-5 border-b flex justify-between items-center">
+          <h2 class="text-2xl font-bold">Seu Carrinho</h2>
+
+          <button
+            onclick="fecharModalCarrinho()"
+            class="text-3xl font-bold"
+          >
+            ×
+          </button>
+        </div>
+
+        <div
+          id="carrinho-itens-container"
+          class="p-5 flex-1 overflow-y-auto flex flex-col gap-4"
+        ></div>
+
+        <div class="p-5 border-t bg-gray-50">
+          <input
+            type="text"
+            id="cliente-nome"
+            placeholder="Seu nome"
+            class="w-full mb-3 p-4 border rounded-xl outline-none focus:border-primary"
+          />
+
+          <input
+            type="text"
+            id="cliente-endereco"
+            placeholder="Endereço"
+            class="w-full mb-4 p-4 border rounded-xl outline-none focus:border-primary"
+          />
+
+          <div class="flex justify-between items-center mb-4">
+            <span class="text-lg font-bold">Total:</span>
+
+            <span
+              id="modal-carrinho-total"
+              class="text-3xl font-extrabold text-primary"
+            >
+              R$ 0,00
+            </span>
+          </div>
+
+          <button
+            onclick="fecharPedido()"
+            id="btn-fechar-pedido"
+            class="w-full bg-primary text-white py-4 rounded-2xl text-lg font-bold shadow-lg"
+          >
+            Fechar Pedido
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= SCRIPTS ================= -->
+    <script>
+      const API_URL = "https://pedidos-supabase-vercel.vercel.app/api";
+
+      const navCategorias = document.getElementById("nav-categorias");
+      const listaProdutos = document.getElementById("lista-produtos");
+      const categoriaTitulo = document.getElementById("categorias-titulo");
+
+      let categoriasData = [];
+      let carrinho = [];
+
+      // MENU MOBILE
+      const menuBtn = document.getElementById("menuBtn");
+      const closeBtn = document.getElementById("closeBtn");
+      const mobileMenu = document.getElementById("mobileMenu");
+
+      menuBtn.addEventListener("click", () => {
+        mobileMenu.style.right = "0";
+      });
+
+      closeBtn.addEventListener("click", () => {
+        mobileMenu.style.right = "-100%";
+      });
+
+      // CATEGORIAS
+      async function carregarCategorias() {
+        try {
+          const response = await fetch(`${API_URL}/categorias`);
+
+          categoriasData = await response.json();
+
+          renderizarBotoesCategorias();
+
+          if (categoriasData.length > 0) {
+            selecionarCategoria(
+              categoriasData[0].id,
+              categoriasData[0].nome
+            );
+          }
+        } catch (error) {
+          console.error(error);
+        }
+      }
+
+      function renderizarBotoesCategorias() {
+        navCategorias.innerHTML = "";
+
+        categoriasData.forEach((cat) => {
+          const btn = document.createElement("button");
+
+          btn.className =
+            "btn-cat px-5 py-2 rounded-full bg-gray-100 font-bold transition-all";
+
+          btn.innerText = cat.nome;
+
+          btn.dataset.id = cat.id;
+
+          btn.onclick = () => selecionarCategoria(cat.id, cat.nome);
+
+          navCategorias.appendChild(btn);
+        });
+      }
+
+      async function selecionarCategoria(id, nome) {
+        categoriaTitulo.innerText = nome;
+
+        document.querySelectorAll(".btn-cat").forEach((btn) => {
+          if (parseInt(btn.dataset.id) === id) {
+            btn.classList.add("bg-primary", "text-white");
+            btn.classList.remove("bg-gray-100");
+          } else {
+            btn.classList.remove("bg-primary", "text-white");
+            btn.classList.add("bg-gray-100");
+          }
+        });
+
+        carregarProdutos(id);
+      }
+
+      // PRODUTOS
+      async function carregarProdutos(categoriaId) {
+        listaProdutos.innerHTML = `
+          <div class="col-span-full flex justify-center py-10">
+            <div class="animate-spin rounded-full h-10 w-10 border-b-2 border-primary"></div>
+          </div>
+        `;
+
+        try {
+          const response = await fetch(
+            `${API_URL}/produtos?categoriaId=${categoriaId}`
+          );
+
+          const produtos = await response.json();
+
+          renderizarProdutos(produtos);
+        } catch (error) {
+          console.error(error);
+        }
+      }
+
+      function renderizarProdutos(produtos) {
+        listaProdutos.innerHTML = "";
+
+        produtos.forEach((p) => {
+          const preco = Number(p.preco).toLocaleString("pt-BR", {
+            style: "currency",
+            currency: "BRL",
+          });
+
+          const imgSource =
+            p.imagem && p.imagem.startsWith("http")
+              ? p.imagem
+              : `./assets/images/${p.imagem || "logo.png"}`;
+
+          const card = document.createElement("div");
+
+          card.className =
+            "bg-[#f9f9f9] rounded-[28px] p-4 border border-gray-100 shadow-sm hover:shadow-xl transition-all flex flex-col";
+
+          card.innerHTML = `
+            <div
+              class="cursor-pointer"
+              onclick="abrirModalDetalhes(
+                '${p.nome}',
+                ${p.preco},
+                '${(p.descricao || "").replace(/'/g, "\\'")}',
+                '${imgSource}',
+                '${p.id}'
+              )"
+            >
+
+              <div class="relative bg-white rounded-[22px] h-[220px] flex justify-center items-center overflow-hidden">
+
+                <span class="absolute top-3 right-3 bg-primary text-white text-xs px-3 py-1 rounded-full font-bold z-10">
+                  Destaque
+                </span>
+
+                <img
+                  src="${imgSource}"
+                  alt="${p.nome}"
+                  class="w-full h-full object-contain p-4 transition-all duration-300 hover:scale-105"
+                  onerror="this.src='./assets/images/logo.png'"
+                />
+              </div>
+
+              <div class="mt-4 flex justify-between gap-3">
+                <h3 class="font-extrabold text-[22px] leading-tight text-dark">
+                  ${p.nome}
+                </h3>
+
+                <span class="text-primary font-extrabold text-xl whitespace-nowrap">
+                  ${preco}
+                </span>
+              </div>
+
+              <p class="text-gray-500 mt-2 text-sm line-clamp-2">
+                ${p.descricao || "Delicioso produto artesanal."}
+              </p>
+
+              <div class="flex gap-2 mt-4 flex-wrap">
+                <span class="bg-gray-100 text-xs px-3 py-1 rounded-full font-semibold">
+                  🍔 Artesanal
+                </span>
+
+                <span class="bg-gray-100 text-xs px-3 py-1 rounded-full font-semibold">
+                  🚚 Entrega rápida
+                </span>
+              </div>
+            </div>
+
+            <button
+              onclick="adicionarItem('${p.id}', '${p.nome}', ${p.preco})"
+              class="mt-5 w-full bg-primary text-white py-4 rounded-2xl font-bold text-lg shadow-lg hover:scale-[1.02] active:scale-95 transition-all"
+            >
+              + Adicionar
+            </button>
+          `;
+
+          listaProdutos.appendChild(card);
+        });
+      }
+
+      // MODAL PRODUTO
+      const modalDetalhes = document.getElementById("detalhes-modal");
+      const modalDetalhesContent = document.getElementById(
+        "detalhes-modal-content"
+      );
+
+      function abrirModalDetalhes(nome, preco, desc, img, id) {
+        document.getElementById("detalhes-nome").innerText = nome;
+
+        document.getElementById("detalhes-preco").innerText =
+          Number(preco).toLocaleString("pt-BR", {
+            style: "currency",
+            currency: "BRL",
+          });
+
+        document.getElementById("detalhes-desc").innerText = desc;
+
+        document.getElementById("detalhes-img").src = img;
+
+        document.getElementById("detalhes-btn-add").onclick = () => {
+          adicionarItem(id, nome, preco);
+          fecharModalDetalhes();
+        };
+
+        modalDetalhes.classList.remove(
+          "opacity-0",
+          "pointer-events-none"
+        );
+
+        setTimeout(() => {
+          modalDetalhesContent.classList.remove("scale-95");
+          modalDetalhesContent.classList.add("scale-100");
+        }, 10);
+      }
+
+      function fecharModalDetalhes() {
+        modalDetalhesContent.classList.remove("scale-100");
+        modalDetalhesContent.classList.add("scale-95");
+
+        setTimeout(() => {
+          modalDetalhes.classList.add(
+            "opacity-0",
+            "pointer-events-none"
+          );
+        }, 300);
+      }
+
+      // CARRINHO
+      const carrinhoFooter = document.getElementById("carrinho-footer");
+      const carrinhoTotalSpan = document.getElementById("carrinho-total");
+
+      const modal = document.getElementById("carrinho-modal");
+      const modalContent = document.getElementById(
+        "carrinho-modal-content"
+      );
+
+      const itensContainer = document.getElementById(
+        "carrinho-itens-container"
+      );
+
+      const modalTotalSpan = document.getElementById(
+        "modal-carrinho-total"
+      );
+
+      function inicializarCarrinho() {
+        const salvo = localStorage.getItem("bigbite_carrinho");
+
+        if (salvo) {
+          carrinho = JSON.parse(salvo);
+          atualizarInterfaceCart();
+        }
+      }
+
+      function adicionarItem(id, nome, preco) {
+        const index = carrinho.findIndex((item) => item.id === id);
+
+        if (index !== -1) {
+          carrinho[index].quantidade += 1;
+        } else {
+          carrinho.push({
+            id,
+            nome,
+            preco,
+            quantidade: 1,
+          });
+        }
+
+        atualizarCarrinho();
+      }
+
+      function atualizarCarrinho() {
+        localStorage.setItem(
+          "bigbite_carrinho",
+          JSON.stringify(carrinho)
+        );
+
+        atualizarInterfaceCart();
+      }
+
+      function atualizarInterfaceCart() {
+        if (carrinho.length === 0) {
+          carrinhoFooter.classList.add("translate-y-full");
+          itensContainer.innerHTML = "";
+          return;
+        }
+
+        carrinhoFooter.classList.remove("translate-y-full");
+
+        const total = carrinho.reduce(
+          (acc, item) => acc + item.preco * item.quantidade,
+          0
+        );
+
+        const totalFormatado = total.toLocaleString("pt-BR", {
+          style: "currency",
+          currency: "BRL",
+        });
+
+        carrinhoTotalSpan.innerText = totalFormatado;
+        modalTotalSpan.innerText = totalFormatado;
+
+        renderizarItensModal();
+      }
+
+      function renderizarItensModal() {
+        itensContainer.innerHTML = "";
+
+        carrinho.forEach((item) => {
+          const div = document.createElement("div");
+
+          div.className =
+            "border rounded-2xl p-4 flex justify-between items-center";
+
+          div.innerHTML = `
+            <div>
+              <h4 class="font-bold text-lg">${item.nome}</h4>
+
+              <p class="text-primary font-bold mt-1">
+                ${(item.preco * item.quantidade).toLocaleString(
+                  "pt-BR",
+                  {
+                    style: "currency",
+                    currency: "BRL",
+                  }
+                )}
+              </p>
+            </div>
+
+            <div class="flex items-center gap-3 bg-gray-100 rounded-xl p-2">
+              <button
+                onclick="diminuirQuantidade('${item.id}')"
+                class="bg-white w-8 h-8 rounded-lg font-bold"
+              >
+                -
+              </button>
+
+              <span class="font-bold">${item.quantidade}</span>
+
+              <button
+                onclick="aumentarQuantidade('${item.id}')"
+                class="bg-white w-8 h-8 rounded-lg font-bold"
+              >
+                +
+              </button>
+            </div>
+          `;
+
+          itensContainer.appendChild(div);
+        });
+      }
+
+      function aumentarQuantidade(id) {
+        const item = carrinho.find((i) => i.id === id);
+
+        if (item) {
+          item.quantidade++;
+          atualizarCarrinho();
+        }
+      }
+
+      function diminuirQuantidade(id) {
+        const index = carrinho.findIndex((i) => i.id === id);
+
+        if (index !== -1) {
+          if (carrinho[index].quantidade > 1) {
+            carrinho[index].quantidade--;
+          } else {
+            carrinho.splice(index, 1);
+          }
+
+          atualizarCarrinho();
+        }
+      }
+
+      function abrirModalCarrinho() {
+        modal.classList.remove("opacity-0", "pointer-events-none");
+
+        setTimeout(() => {
+          modalContent.classList.remove(
+            "translate-y-full",
+            "scale-95"
+          );
+        }, 10);
+      }
+
+      function fecharModalCarrinho() {
+        modalContent.classList.add(
+          "translate-y-full",
+          "scale-95"
+        );
+
+        setTimeout(() => {
+          modal.classList.add("opacity-0", "pointer-events-none");
+        }, 300);
+      }
+
+      async function fecharPedido() {
+        if (carrinho.length === 0) {
+          alert("Seu carrinho está vazio!");
+          return;
+        }
+
+        const nome = document
+          .getElementById("cliente-nome")
+          .value.trim();
+
+        const endereco = document
+          .getElementById("cliente-endereco")
+          .value.trim();
+
+        if (!nome || !endereco) {
+          alert("Preencha nome e endereço.");
+          return;
+        }
+
+        const pedido = {
+          cliente_nome: nome,
+          cliente_endereco: endereco,
+          itens: JSON.stringify(carrinho),
+          total: carrinho.reduce(
+            (acc, item) => acc + item.preco * item.quantidade,
+            0
+          ),
+          status: "pendente",
+        };
+
+        try {
+          const response = await fetch(
+            `${API_URL}/pedidos`,
+            {
+              method: "POST",
+              headers: {
+                "Content-Type": "application/json",
+              },
+              body: JSON.stringify(pedido),
+            }
+          );
+
+          if (!response.ok) {
+            throw new Error();
+          }
+
+          alert("Pedido enviado!");
+
+          carrinho = [];
+
+          localStorage.removeItem("bigbite_carrinho");
+
+          atualizarInterfaceCart();
+
+          fecharModalCarrinho();
+        } catch (error) {
+          alert("Erro ao enviar pedido.");
+        }
+      }
+
+      carregarCategorias();
+      inicializarCarrinho();
+    </script>
+  </body>
+</html>
